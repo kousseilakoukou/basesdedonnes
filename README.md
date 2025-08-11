@@ -1,222 +1,99 @@
-# EcoPulse Insight 📊
-## Frontend Design - Projet Base de Données Environnementales
+# Projet Bases de Données - Statistiques Canadiennes
 
-![Next.js](https://img.shields.io/badge/Next.js-15.4.6-black)
-![React](https://img.shields.io/badge/React-19.1.0-blue)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.0-blue)
+Application web pour visualiser les données de pollution, précipitations et température du Canada.
 
-**Design frontend moderne** pour la visualisation des données environnementales canadiennes, développé avec React/Next.js et Tailwind CSS.
+## 🚀 Déploiement
 
-## 🎯 Vue d'ensemble du Projet
+### Option 1: Vercel (Recommandé)
 
-### Fonctionnalités du Design
-- **📊 Interface de Tableaux de Bord** - Visualisation moderne avec graphiques interactifs
-- **🔍 Page Requêtes Spécialisées** - Interface pour les analyses environnementales
-- **👥 Page Équipe** - Présentation professionnelle des membres
-- **🌍 Branding EcoPulse Insight** - Logo et identité visuelle
+1. **Préparer le projet :**
+   ```bash
+   # Installer les dépendances
+   npm install
+   
+   # Construire l'application
+   npm run build
+   ```
 
-### Données Simulées
-- Température par province et année
-- Niveaux de pollution (CO2, PM2.5, NO2)
-- Précipitations et patterns météorologiques
-- Analyses comparatives 2019-2024
+2. **Déployer sur Vercel :**
+   - Créez un compte sur [vercel.com](https://vercel.com)
+   - Connectez votre repository GitHub
+   - Vercel détectera automatiquement le projet Next.js
+   - Configurez les variables d'environnement dans le dashboard Vercel
 
-## 🚀 Démarrage Rapide
+3. **Variables d'environnement à configurer :**
+   ```
+   POLLUTION_DB_USER=sqladmin
+   POLLUTION_DB_PASSWORD=SchoolProject1
+   POLLUTION_DB_SERVER=canadastats.database.windows.net
+   POLLUTION_DB_NAME=PollutionDb
+   
+   PRECIPITATION_DB_USER=sqladmin
+   PRECIPITATION_DB_PASSWORD=SchoolProject1
+   PRECIPITATION_DB_SERVER=canadastats.database.windows.net
+   PRECIPITATION_DB_NAME=PrecipitationDB
+   
+   TEMPERATURE_DB_USER=sqladmin
+   TEMPERATURE_DB_PASSWORD=SchoolProject1
+   TEMPERATURE_DB_SERVER=canadastats.database.windows.net
+   TEMPERATURE_DB_NAME=TemperatureDB
+   ```
 
-### Prérequis
-- Node.js 18+
-- npm ou yarn
+### Option 2: Netlify
 
-### Installation
+1. **Préparer le projet :**
+   ```bash
+   npm install
+   npm run build
+   ```
+
+2. **Déployer :**
+   - Créez un compte sur [netlify.com](https://netlify.com)
+   - Connectez votre repository GitHub
+   - Configurez le build command : `npm run build`
+   - Configurez le publish directory : `.next`
+
+### Option 3: Railway (pour le serveur Express)
+
+1. **Déployer le serveur :**
+   - Créez un compte sur [railway.app](https://railway.app)
+   - Connectez votre repository GitHub
+   - Sélectionnez le dossier `server/`
+   - Configurez les variables d'environnement
+
+2. **Mettre à jour l'URL de l'API :**
+   - Modifiez `NEXT_PUBLIC_API_URL` dans votre application Next.js
+
+## 🛠️ Développement local
+
 ```bash
-# Cloner le repository
-git clone <votre-repo>
-cd projet-bases-de-donnes
-
 # Installer les dépendances
 npm install
 
-# Lancer le serveur de développement
+# Démarrer le serveur de développement Next.js
 npm run dev
+
+# Dans un autre terminal, démarrer le serveur Express
+cd server
+npm install
+npm start
 ```
 
-Ouvrez [http://localhost:3000](http://localhost:3000) pour voir l'application.
+## 📊 Fonctionnalités
 
-## 🏗️ Architecture Frontend
+- Visualisation des données de pollution
+- Visualisation des données de précipitations  
+- Visualisation des données de température
+- Requêtes spécialisées
+- Interface moderne avec Tailwind CSS
 
-```
-┌─────────────────────────────────────────┐
-│         Frontend Next.js App            │
-│  ┌─────────────┬─────────────────────┐   │
-│  │ Dashboard   │ Queries │   Team    │   │
-│  │ Tab         │ Tab     │   Tab     │   │
-│  │             │         │           │   │
-│  │ • Charts    │ • Mock  │ • Members │   │
-│  │ • Graphs    │   Data  │ • Skills  │   │
-│  │ • Stats     │ • SQL   │ • Contact │   │
-│  └─────────────┴─────────────────────┘   │
-└─────────────────────────────────────────┘
-```
+## 🛡️ Sécurité
 
-## 💻 Technologies Utilisées
+⚠️ **Important :** Les mots de passe des bases de données sont actuellement en dur dans le code. Pour la production, utilisez des variables d'environnement et des secrets sécurisés.
 
-### Frontend
-- **React 19** - Framework UI moderne
-- **Next.js 15** - Framework React avec SSR
-- **Tailwind CSS 4** - Styling utilitaire moderne
-- **Recharts** - Bibliothèque de graphiques React
-- **Emojis** - Icônes pour interface friendly
+## 🔧 Technologies utilisées
 
-### Design System
-- **Couleurs** - Palette blue/green/purple moderne
-- **Typography** - Police Geist optimisée
-- **Spacing** - Système de grille responsive
-- **Components** - Composants réutilisables
-
-## 🎨 Pages de l'Interface
-
-### 📊 Page Tableaux de Bord
-- **Graphiques en Barres** - Température par province
-- **Graphiques Linéaires** - Tendances annuelles
-- **Graphiques en Secteurs** - Distribution provinciale
-- **Cartes de Statistiques** - Métriques clés
-- **Design Cards** - Layout moderne avec ombres
-
-### 🔍 Page Requêtes Spécialisées
-- **Onglets par Catégorie** - Température, Pollution, Précipitations
-- **Cartes de Résultats** - Réponses aux questions clés
-- **Code SQL Simulé** - Aperçu des procédures stockées
-- **Interface Interactive** - Navigation fluide
-
-### 👥 Page Équipe
-- **Profils Membres** - 4 membres avec rôles
-- **Contributions Détaillées** - Liste des responsabilités
-- **Compétences** - Tags des technologies
-- **Statistiques Projet** - Métriques de développement
-- **Logo Central** - Branding EcoPulse Insight
-
-## 🎯 Composants Principaux
-
-### Navigation
-```jsx
-// TabNavigation.js - Navigation principale
-- Logo EcoPulse Insight (🌍📊)
-- 3 onglets avec emojis
-- Design responsive
-```
-
-### Graphiques
-```jsx
-// SimpleDashboard.js - Tableaux de bord
-- BarChart (Recharts)
-- LineChart (Recharts) 
-- PieChart (Recharts)
-- Cartes statistiques
-```
-
-### Équipe
-```jsx
-// TeamPage.js - Page équipe
-- Cartes membres
-- Logo design
-- Technologies grid
-```
-
-## 🔧 Scripts Disponibles
-
-```bash
-npm run dev          # Développement (port 3000)
-npm run build        # Build production
-npm run start        # Serveur production
-npm run lint         # Linting ESLint
-```
-
-## 📱 Design Responsive
-
-- **Mobile First** - Optimisé pour mobile
-- **Breakpoints** - sm, md, lg, xl
-- **Grid System** - CSS Grid et Flexbox
-- **Touch Friendly** - Boutons et navigation tactile
-
-## 🌟 Fonctionnalités Design
-
-### Interactions
-- ✅ Hover effects sur cartes et boutons
-- ✅ Transitions fluides (duration-200)
-- ✅ États actifs sur navigation
-- ✅ Feedback visuel utilisateur
-
-### Accessibilité
-- ✅ Contraste de couleurs approprié
-- ✅ Tailles de police lisibles
-- ✅ Navigation au clavier
-- ✅ Emojis comme icônes universelles
-
-### Performance
-- ✅ Composants optimisés
-- ✅ Images lazy loading
-- ✅ CSS optimisé avec Tailwind
-- ✅ Next.js optimizations
-
-## 🎨 Palette de Couleurs
-
-```css
-/* Couleurs principales */
-Blue: #3B82F6 (primary)
-Green: #10B981 (success)
-Purple: #8B5CF6 (accent)
-Orange: #F59E0B (warning)
-Gray: #6B7280 (text)
-
-/* Backgrounds */
-Blue-50: #EFF6FF
-Green-50: #ECFDF5
-Purple-50: #F5F3FF
-Orange-50: #FFFBEB
-```
-
-## 📂 Structure des Fichiers
-
-```
-app/
-├── components/
-│   ├── Logo.js              # Logo EcoPulse Insight
-│   ├── TabNavigation.js     # Navigation principale
-│   ├── SimpleDashboard.js   # Tableaux de bord
-│   ├── SimpleQueries.js     # Requêtes spécialisées
-│   └── TeamPage.js          # Page équipe
-├── globals.css              # Styles globaux
-├── layout.js                # Layout principal
-└── page.js                  # Page d'accueil
-```
-
-## 👥 Équipe EcoPulse Insight
-
-- **Alice Dubois** - Chef de Projet & Développeur Full-Stack
-- **Marc Tremblay** - Architecte Base de Données  
-- **Sophie Martin** - Analyste de Données & Visualisation
-- **Thomas Leblanc** - Développeur Backend & DevOps
-
-## 🚀 Prochaines Étapes
-
-Quand vous serez prêt pour la base de données:
-
-1. **Ajout API** - Endpoints pour données réelles
-2. **Base de Données** - Connexion Azure SQL
-3. **Procédures SQL** - Implémentation des 6 requêtes
-4. **Déploiement** - Azure hosting
-5. **Tests** - Tests d'intégration
-
-## 📞 Support
-
-Pour toute question sur le design :
-- 📧 Email : ecopulse.insight@example.com
-- 🐛 Issues : GitHub Issues
-- 📖 Documentation : README.md
-
----
-
-<div align="center">
-  <strong>🎨 Design Frontend Complet 🎨</strong><br>
-  Prêt pour intégration base de données
-</div>
+- **Frontend :** Next.js 15.4.6, React 19.1.0, Tailwind CSS 4
+- **Backend :** Express.js, Node.js
+- **Base de données :** Azure SQL Database
+- **Visualisation :** Recharts
